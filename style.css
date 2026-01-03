@@ -1,0 +1,371 @@
+@property --hue {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 210;
+}
+
+:root {
+    --hue: 210;
+    --bg0: hsl(var(--hue) 35% 6%);
+    --bg1: hsl(calc(var(--hue) + 30) 40% 9%);
+    --fg0: hsl(210 30% 92%);
+    --fg1: hsl(210 18% 75%);
+
+    --card: hsla(210, 25%, 10%, 0.58);
+    --card-border: hsla(210, 25%, 85%, 0.12);
+    --ring: hsla(195, 95%, 62%, 0.65);
+
+    --shadow: 0 18px 60px rgba(0,0,0,.55);
+    --radius: 20px;
+    --max: 1080px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    color: var(--fg0);
+    background: radial-gradient(1400px 900px at 10% 10%, var(--bg1), var(--bg0));
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.skip {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(0,0,0,.55);
+    border: 1px solid rgba(255,255,255,.16);
+    transform: translateY(-140%);
+    transition: transform .18s ease;
+    z-index: 10;
+}
+
+.skip:focus {
+    transform: translateY(0);
+    outline: none;
+    box-shadow: 0 0 0 4px var(--ring);
+}
+
+.bg {
+    position: fixed;
+    inset: -20vmax;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.bg__grain {
+    position: absolute;
+    inset: 0;
+    opacity: .12;
+    background:
+            repeating-radial-gradient(circle at 30% 20%, rgba(255,255,255,.08) 0 1px, transparent 1px 8px),
+            repeating-radial-gradient(circle at 70% 60%, rgba(0,0,0,.45) 0 1px, transparent 1px 10px);
+    filter: contrast(160%) saturate(120%);
+    mix-blend-mode: overlay;
+}
+
+.bg__glow {
+    position: absolute;
+    width: 70vmax;
+    height: 70vmax;
+    border-radius: 999px;
+    filter: blur(40px);
+    opacity: .65;
+}
+
+.bg__glow--a {
+    left: 6vmax;
+    top: 2vmax;
+    background: conic-gradient(from 180deg, rgba(55, 219, 255, 0.28), rgba(143, 64, 255, 0.22), rgba(55, 219, 255, 0.28));
+    animation: driftA 18s ease-in-out infinite;
+}
+
+.bg__glow--b {
+    right: 6vmax;
+    bottom: 2vmax;
+    background: conic-gradient(from 0deg, rgba(255, 93, 143, 0.20), rgba(72, 255, 171, 0.18), rgba(255, 93, 143, 0.20));
+    animation: driftB 22s ease-in-out infinite;
+}
+
+.bg__lines {
+    position: absolute;
+    inset: 0;
+    opacity: .35;
+    background:
+        linear-gradient(to bottom, rgba(255,255,255,.10), transparent 24%),
+        repeating-linear-gradient(
+                to right,
+                rgba(255,255,255,.06) 0,
+                rgba(255,255,255,.06) 1px,
+                transparent 1px,
+                transparent 60px
+        );
+    mask-image: radial-gradient(circle at 50% 20%, rgba(0,0,0,1), rgba(0,0,0,0) 62%);
+}
+
+.top {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 22px 18px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand__mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    box-shadow: 0 10px 40px rgba(0,0,0,.35);
+    padding: 8px;
+}
+
+.brand__name {
+    font-weight: 720;
+    letter-spacing: -0.02em;
+    font-size: 16px;
+}
+
+.brand__tag {
+    font-size: 12px;
+    color: var(--fg1);
+    margin-top: 1px;
+}
+
+.top__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.pill {
+    font-size: 12px;
+    padding: 8px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.12);
+    color: rgba(255,255,255,.85);
+}
+
+.shell {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 32px 18px 54px;
+}
+
+.hero {
+    padding: 28px 0 22px;
+}
+
+.hero__title {
+    margin: 0;
+    font-weight: 820;
+    font-size: clamp(34px, 6vw, 64px);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+}
+
+.hero__shine {
+    background: linear-gradient(120deg, rgba(74, 230, 255, 1), rgba(168, 92, 255, 1), rgba(74, 230, 255, 1));
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 8px 24px rgba(0,0,0,.4));
+    animation: shine 6s ease-in-out infinite;
+}
+
+.hero__lead {
+    margin: 16px 0 0;
+    max-width: 62ch;
+    color: var(--fg1);
+    font-size: 15px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 22px;
+}
+
+@media (max-width: 820px) {
+    .cards { grid-template-columns: 1fr; }
+    .top { align-items: flex-start; }
+}
+
+.card {
+    position: relative;
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+    border: 1px solid var(--card-border);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    padding: 18px 18px 16px;
+    min-height: 210px;
+    isolation: isolate;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(800px 220px at var(--mx, 50%) var(--my, 20%), rgba(74, 230, 255, 0.18), transparent 55%);
+    opacity: .9;
+    pointer-events: none;
+    transition: opacity .25s ease;
+    z-index: -1;
+}
+
+.card--accent::before {
+    background: radial-gradient(800px 220px at var(--mx, 50%) var(--my, 20%), rgba(168, 92, 255, 0.18), transparent 55%);
+}
+
+.card:hover::before { opacity: 1; }
+
+.card:focus-visible {
+    outline: none;
+    box-shadow: var(--shadow), 0 0 0 4px var(--ring);
+}
+
+.card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    color: rgba(255,255,255,.92);
+    background: rgba(74, 230, 255, 0.10);
+    border: 1px solid rgba(74, 230, 255, 0.24);
+}
+
+.badge--accent {
+    background: rgba(168, 92, 255, 0.11);
+    border-color: rgba(168, 92, 255, 0.25);
+}
+
+.card__hint {
+    font-size: 12px;
+    color: rgba(255,255,255,.60);
+}
+
+.card__title {
+    margin: 18px 0 6px;
+    font-size: 26px;
+    letter-spacing: -0.02em;
+}
+
+.card__desc {
+    margin: 0;
+    color: var(--fg1);
+    max-width: 46ch;
+}
+
+.card__cta {
+    margin-top: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-top: 1px solid rgba(255,255,255,.12);
+    padding-top: 14px;
+}
+
+.cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+}
+
+.cta::after {
+    content: "→";
+    display: inline-block;
+    transform: translateX(0);
+    transition: transform .18s ease;
+}
+
+.card:hover .cta::after { transform: translateX(4px); }
+
+.domain {
+    font-size: 12px;
+    color: rgba(255,255,255,.65);
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.12);
+    background: rgba(0,0,0,.22);
+}
+
+.foot {
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,.10);
+}
+
+.foot__text {
+    margin: 0;
+    color: rgba(255,255,255,.55);
+    font-size: 12px;
+}
+
+@keyframes driftA {
+    0% { transform: translate3d(0,0,0) rotate(0deg); }
+    50% { transform: translate3d(5vmax, 2vmax, 0) rotate(18deg); }
+    100% { transform: translate3d(0,0,0) rotate(0deg); }
+}
+
+@keyframes driftB {
+    0% { transform: translate3d(0,0,0) rotate(0deg); }
+    50% { transform: translate3d(-5vmax, -2vmax, 0) rotate(-16deg); }
+    100% { transform: translate3d(0,0,0) rotate(0deg); }
+}
+
+@keyframes shine {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bg__glow--a,
+    .bg__glow--b,
+    .hero__shine {
+        animation: none;
+    }
+    .card,
+    .cta::after {
+        transition: none;
+    }
+}

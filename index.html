@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Norsemen</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta name="description" content="Norsemen portal — choose private access or business services." />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <link rel="icon" href="logo.svg" type="image/svg+xml" />
+</head>
+<body>
+<a class="skip" href="#destinations">Skip to destinations</a>
+
+<div class="bg" aria-hidden="true">
+    <div class="bg__grain"></div>
+    <div class="bg__glow bg__glow--a"></div>
+    <div class="bg__glow bg__glow--b"></div>
+    <div class="bg__lines"></div>
+</div>
+
+<header class="top">
+    <div class="brand" aria-label="Norsemen">
+        <img class="brand__mark" src="logo.svg" alt="Norsemen" width="44" height="44">
+        <div class="brand__text">
+            <div class="brand__name">Norsemen</div>
+            <div class="brand__tag">Portal</div>
+        </div>
+    </div>
+    <div class="top__meta" aria-label="Destinations">
+        <span class="pill" title="Private">jonathan.szigethy.dk</span>
+        <span class="pill" title="Business">teknik.norsemen.io</span>
+    </div>
+</header>
+
+<main class="shell">
+    <section class="hero" aria-label="Welcome">
+        <h1 class="hero__title">
+            A portal with
+            <span class="hero__shine">two paths</span>.
+        </h1>
+        <p class="hero__lead">
+            Choose private access to Jonathan’s account area, or head to our customer-facing business site.
+        </p>
+    </section>
+
+    <section class="cards" id="destinations" aria-label="Destinations">
+        <a class="card" data-tilt href="https://jonathan.szigethy.dk" aria-label="Go to jonathan.szigethy.dk">
+            <div class="card__top">
+                <div class="badge">Private</div>
+                <div class="card__hint">Account</div>
+            </div>
+            <h2 class="card__title">Jonathan</h2>
+            <p class="card__desc">
+                Personal area and internal tools.
+            </p>
+            <div class="card__cta">
+                <span class="cta">Continue</span>
+                <span class="domain">jonathan.szigethy.dk</span>
+            </div>
+        </a>
+
+        <a class="card card--accent" data-tilt href="https://teknik.norsemen.io" aria-label="Go to teknik.norsemen.io">
+            <div class="card__top">
+                <div class="badge badge--accent">Business</div>
+                <div class="card__hint">Services</div>
+            </div>
+            <h2 class="card__title">Teknik</h2>
+            <p class="card__desc">
+                Har du brug for hjælp til teknikken?
+            </p>
+            <div class="card__cta">
+                <span class="cta">Enter</span>
+                <span class="domain">teknik.norsemen.io</span>
+            </div>
+        </a>
+    </section>
+
+    <footer class="foot" aria-label="Footer">
+        <p class="foot__text">
+            norsemen.io is a routing landing page.
+        </p>
+    </footer>
+</main>
+
+<script src="script.js" defer></script>
+</body>
+</html>
